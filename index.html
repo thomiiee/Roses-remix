@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening YouTube...</title>
+</head>
+<body>
+  <h3>Opening YouTube...</h3>
+  <p>If YouTube doesn't open, 
+    <a href="https://youtu.be/vPORI9ytvT4">
+      click here
+    </a>.
+  </p>
+
+  <script>
+    const videoID = "vPORI9ytvT4";
+
+    const webURL =
+      "https://www.youtube.com/watch?v=" + videoID;
+
+    const appURL =
+      "youtube://www.youtube.com/watch?v=" + videoID;
+
+    const isIOS = /iPhone|iPad|iPod/i.test(
+      navigator.userAgent
+    );
+
+    if (isIOS) {
+      window.location.href = appURL;
+    } else {
+      window.location.href = webURL;
+    }
+
+    setTimeout(() => {
+      window.location.replace(webURL);
+    }, 2000);
+  </script>
+</body>
+</html>
